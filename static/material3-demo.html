@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" class="md3-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Design 3 — Демо расписания</title>
+    <link rel="stylesheet" href="material3-tokens.css">
+    <link rel="stylesheet" href="material3-components.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        /* Временные стили для демонстрации */
+        body {
+            margin: 0;
+            font-family: var(--md-ref-typeface);
+            background: var(--md-sys-color-surface);
+            color: var(--md-sys-color-on-surface);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .demo-section {
+            margin-bottom: 32px;
+        }
+
+        .demo-section h2 {
+            font: var(--md-sys-typescale-title-large);
+            color: var(--md-sys-color-primary);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--md-sys-color-primary-container);
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .demo-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Макет для демо */
+        .demo-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 64px;
+        }
+
+        .demo-layout__rail {
+            width: 80px;
+            background: var(--md-sys-color-surface-container);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 12px;
+            gap: 4px;
+            border-right: 1px solid var(--md-sys-color-outline-variant);
+            position: fixed;
+            top: 64px;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+        }
+
+        .demo-content {
+            flex: 1;
+            margin-left: 80px;
+            padding: 24px;
+        }
+
+        @media (max-width: 839px) {
+            .demo-layout__rail { display: none; }
+            .demo-content { margin-left: 0; }
+        }
+
+        @media (max-width: 599px) {
+            .demo-content { padding: 16px; }
+            .demo-layout { padding-top: 56px; }
+        }
+
+        /* Material Symbols (копия из style.css для демо) */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: font-variation-settings 0.3s var(--md-sys-motion-easing-standard);
+        }
+
+        .md3-layout__rail-item .material-symbols-outlined {
+            font-size: 24px;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            color: var(--md-sys-color-on-surface-variant);
+            transition: font-variation-settings var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard), color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        }
+
+        .md3-layout__rail-item--active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 24;
+            color: var(--md-sys-color-on-secondary-container);
+        }
+
+        .md3-list-item .material-symbols-outlined.md3-list-item__leading,
+        .md3-list-item .material-symbols-outlined.md3-list-item__trailing {
+            font-size: 20px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         TOP APP BAR
+    ============================================================ -->
+    <header class="md3-top-app-bar" id="topAppBar">
+        <div class="md3-top-app-bar__leading">
+            <button class="md3-top-app-bar__icon md3-ripple" aria-label="Меню"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+        </div>
+        <div class="md3-top-app-bar__title">Расписание занятий</div>
+        <div class="md3-top-app-bar__trailing">
+            <button class="md3-top-app-bar__icon md3-ripple" aria-label="Поиск"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
+            <button class="md3-top-app-bar__icon md3-ripple" id="md3-theme-toggle" aria-label="Переключить тему">
+                <span class="material-symbols-outlined" id="md3-theme-icon" aria-hidden="true">dark_mode</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         LAYOUT: RAIL + CONTENT
+    ============================================================ -->
+    <div class="demo-layout">
+
+        <!-- Navigation Rail -->
+        <nav class="demo-layout__rail">
+            <button class="md3-layout__rail-item md3-layout__rail-item--active md3-ripple">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+                <span>Расписание</span>
+            </button>
+            <button class="md3-layout__rail-item md3-ripple">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                <span>Группы</span>
+            </button>
+            <button class="md3-layout__rail-item md3-ripple">
+                <span class="material-symbols-outlined" aria-hidden="true">school</span>
+                <span>Преподы</span>
+            </button>
+            <button class="md3-layout__rail-item md3-ripple">
+                <span class="material-symbols-outlined" aria-hidden="true">meeting_room</span>
+                <span>Кабинеты</span>
+            </button>
+            <button class="md3-layout__rail-item md3-ripple" style="margin-top:auto; margin-bottom:12px;">
+                <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+                <span>Настройки</span>
+            </button>
+        </nav>
+
+        <!-- Основной контент -->
+        <main class="demo-content">
+
+            <!-- ============================================================
+                 ФИЛЬТРЫ (CHIPS + SELECT)
+            ============================================================ -->
+            <section class="demo-section">
+                <h2>Фильтры расписания</h2>
+                <div class="md3-filters">
+                    <div class="md3-filters__group">
+                        <label>Группа</label>
+                        <div class="md3-select" style="width:220px;">
+                            <select>
+                                <option value="" disabled selected></option>
+                                <option value="1">ИУ5-21Б</option>
+                                <option value="2">ИУ5-22Б</option>
+                            </select>
+                            <span class="md3-select__label">Выберите группу</span>
+                        </div>
+                    </div>
+
+                    <div class="md3-filters__group">
+                        <label>Преподаватель</label>
+                        <div class="md3-select" style="width:220px;">
+                            <select>
+                                <option value="" disabled selected></option>
+                                <option value="1">Иванов И.И.</option>
+                                <option value="2">Петрова А.С.</option>
+                                <option value="3">Сидоров П.А.</option>
+                            </select>
+                            <span class="md3-select__label">Все преподаватели</span>
+                        </div>
+                    </div>
+
+                    <div class="md3-filters__group">
+                        <label>Тип недели</label>
+                        <div class="md3-chip-group">
+                            <button class="md3-chip md3-chip--selected md3-ripple">Обе</button>
+                            <button class="md3-chip md3-ripple">Числитель</button>
+                            <button class="md3-chip md3-ripple">Знаменатель</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 РАСПИСАНИЕ (CARDS — LIST VIEW)
+            ============================================================ -->
+            <section class="demo-section">
+                <h2>Расписание на неделю</h2>
+
+                <!-- Понедельник -->
+                <div class="md3-schedule-day">
+                    <div class="md3-schedule-day__header"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;vertical-align:middle;margin-right:4px;">calendar_month</span> Понедельник</div>
+                    <div class="md3-schedule-day__items">
+                        <div class="md3-card md3-card--outlined">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div>
+                                    <div class="md3-title-medium" style="color:var(--md-sys-color-primary);">
+                                        Математический анализ
+                                    </div>
+                                    <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">schedule</span> 09:00 – 10:30 · <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">location_on</span> 501 (ГУК)
+                                    </div>
+                                    <div class="md3-label-medium" style="color:var(--md-sys-color-secondary);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">school</span> Иванов Иван Иванович · ИУ5-21Б
+                                    </div>
+                                </div>
+                                <span class="md3-chip md3-chip--selected" style="flex-shrink:0;">Числитель</span>
+                            </div>
+                        </div>
+
+                        <div class="md3-card md3-card--outlined">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div>
+                                    <div class="md3-title-medium" style="color:var(--md-sys-color-primary);">
+                                        Физика
+                                    </div>
+                                    <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">schedule</span> 10:45 – 12:15 · <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">location_on</span> 314 (ГУК)
+                                    </div>
+                                    <div class="md3-label-medium" style="color:var(--md-sys-color-secondary);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">school</span> Петрова Анна Сергеевна · ИУ5-21Б
+                                    </div>
+                                </div>
+                                <span class="md3-chip" style="flex-shrink:0;">Обе</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вторник -->
+                <div class="md3-schedule-day">
+                    <div class="md3-schedule-day__header"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;vertical-align:middle;margin-right:4px;">calendar_month</span> Вторник</div>
+                    <div class="md3-schedule-day__items">
+                        <div class="md3-card md3-card--outlined">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div>
+                                    <div class="md3-title-medium" style="color:var(--md-sys-color-primary);">
+                                        Программирование
+                                    </div>
+                                    <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">schedule</span> 09:00 – 10:30 · <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">location_on</span> 212 (УЛК)
+                                    </div>
+                                    <div class="md3-label-medium" style="color:var(--md-sys-color-secondary);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">school</span> Сидоров Павел Алексеевич · ИУ5-21Б
+                                    </div>
+                                </div>
+                                <span class="md3-chip md3-chip--selected" style="flex-shrink:0;">Числитель</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Среда -->
+                <div class="md3-schedule-day">
+                    <div class="md3-schedule-day__header"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;vertical-align:middle;margin-right:4px;">calendar_month</span> Среда</div>
+                    <div class="md3-schedule-day__items">
+                        <div class="md3-card md3-card--outlined">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div>
+                                    <div class="md3-title-medium" style="color:var(--md-sys-color-primary);">
+                                        Базы данных
+                                    </div>
+                                    <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">schedule</span> 09:00 – 10:30 · <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">location_on</span> 314 (ГУК)
+                                    </div>
+                                    <div class="md3-label-medium" style="color:var(--md-sys-color-secondary);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">school</span> Козлова Елена Дмитриевна · ИУ5-21Б
+                                    </div>
+                                </div>
+                                <span class="md3-chip md3-chip--selected" style="flex-shrink:0;">Числитель</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Четверг -->
+                <div class="md3-schedule-day">
+                    <div class="md3-schedule-day__header"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;vertical-align:middle;margin-right:4px;">calendar_month</span> Четверг</div>
+                    <div class="md3-schedule-day__items">
+                        <div class="md3-card md3-card--outlined">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div>
+                                    <div class="md3-title-medium" style="color:var(--md-sys-color-primary);">
+                                        Английский язык
+                                    </div>
+                                    <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">schedule</span> 09:00 – 10:30 · <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">location_on</span> 107 (УЛК)
+                                    </div>
+                                    <div class="md3-label-medium" style="color:var(--md-sys-color-secondary);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">school</span> Николаев Дмитрий Викторович · ИУ5-21Б
+                                    </div>
+                                </div>
+                                <span class="md3-chip" style="flex-shrink:0;">Обе</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Пятница -->
+                <div class="md3-schedule-day">
+                    <div class="md3-schedule-day__header"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;vertical-align:middle;margin-right:4px;">calendar_month</span> Пятница</div>
+                    <div class="md3-schedule-day__items">
+                        <div class="md3-card md3-card--outlined">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div>
+                                    <div class="md3-title-medium" style="color:var(--md-sys-color-primary);">
+                                        Web-технологии
+                                    </div>
+                                    <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">schedule</span> 09:00 – 10:30 · <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">location_on</span> 212 (УЛК)
+                                    </div>
+                                    <div class="md3-label-medium" style="color:var(--md-sys-color-secondary);">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;vertical-align:middle;margin-right:2px;">school</span> Козлова Елена Дмитриевна · ИУ5-21Б
+                                    </div>
+                                </div>
+                                <span class="md3-chip md3-chip--selected" style="flex-shrink:0;">Числитель</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 КНОПКИ
+            ============================================================ -->
+            <section class="demo-section">
+                <h2>Кнопки (Button)</h2>
+                <div class="demo-row">
+                    <button class="md3-button md3-button--filled md3-ripple">Filled</button>
+                    <button class="md3-button md3-button--filled-tonal md3-ripple">Filled Tonal</button>
+                    <button class="md3-button md3-button--outlined md3-ripple">Outlined</button>
+                    <button class="md3-button md3-button--text md3-ripple">Text</button>
+                    <button class="md3-button md3-button--elevated md3-ripple">Elevated</button>
+                    <button class="md3-button md3-button--filled md3-ripple" disabled>Disabled</button>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 КАРТОЧКИ
+            ============================================================ -->
+            <section class="demo-section">
+                <h2>Карточки (Card)</h2>
+                <div class="demo-grid">
+                    <div class="md3-card">
+                        <div class="md3-title-medium">Elevated Card</div>
+                        <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                            Стандартная карточка с тенью elevation-1
+                        </div>
+                    </div>
+                    <div class="md3-card md3-card--filled">
+                        <div class="md3-title-medium">Filled Card</div>
+                        <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                            Карточка без тени, с контейнерным фоном
+                        </div>
+                    </div>
+                    <div class="md3-card md3-card--outlined">
+                        <div class="md3-title-medium">Outlined Card</div>
+                        <div class="md3-body-medium" style="color:var(--md-sys-color-on-surface-variant);">
+                            Карточка с рамкой outline
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 ЧИПСЫ И SWITCH
+            ============================================================ -->
+            <section class="demo-section">
+                <h2>Чипсы (Chip) и Switch</h2>
+                <div class="demo-row">
+                    <div class="md3-chip-group">
+                        <button class="md3-chip md3-chip--selected md3-ripple">
+                            <span class="material-symbols-outlined md3-chip__icon" aria-hidden="true" style="font-size:16px;">star</span>
+                            Избранное
+                        </button>
+                        <button class="md3-chip md3-ripple">
+                            <span class="material-symbols-outlined md3-chip__icon" aria-hidden="true" style="font-size:16px;">label</span>
+                            Тег
+                        </button>
+                        <button class="md3-chip md3-ripple">
+                            Чипс
+                            <span class="material-symbols-outlined md3-chip__trailing" aria-hidden="true" style="font-size:16px;">close</span>
+                        </button>
+                    </div>
+                    <label class="md3-switch">
+                        <input type="checkbox" id="md3-theme-switch-demo">
+                        <span class="md3-switch__track"></span>
+                        <span class="md3-switch__thumb"></span>
+                    </label>
+                    <span class="md3-body-medium">Тёмная тема</span>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 ТЕКСТОВЫЕ ПОЛЯ
+            ============================================================ -->
+            <section class="demo-section">
+                <h2>Текстовые поля (Text Field)</h2>
+                <div class="demo-grid" style="grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));">
+                    <div class="md3-text-field">
+                        <input class="md3-text-field__input" type="text">
+                        <span class="md3-text-field__label">Название группы</span>
+                    </div>
+                    <div class="md3-text-field md3-text-field--error">
+                        <input class="md3-text-field__input" type="text" value="некорректно">
+                        <span class="md3-text-field__label">Email</span>
+                        <div class="md3-text-field__supporting">Введите корректный email</div>
+                    </div>
+                    <div class="md3-text-field">
+                        <input class="md3-text-field__input" type="text" placeholder=" ">
+                        <span class="md3-text-field__label">Поиск по расписанию</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 ДИАЛОГИ И SNACKBAR
+            ============================================================ -->
+            <section class="demo-section">
+                <h2>Диалоги и уведомления</h2>
+                <div class="demo-row">
+                    <button class="md3-button md3-button--filled md3-ripple" id="demoDialogBtn">
+                        Показать диалог
+                    </button>
+                    <button class="md3-button md3-button--filled-tonal md3-ripple" id="demoSnackbarBtn">
+                        Показать Snackbar
+                    </button>
+                    <button class="md3-button md3-button--outlined md3-ripple" id="demoLoadingBtn">
+                        Показать загрузку (2с)
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 LIST
+            ============================================================ -->
+            <section class="demo-section">
+                <h2>Список (List)</h2>
+                <ul class="md3-list" style="max-width:400px;">
+                    <li class="md3-list-item md3-ripple">
+                        <span class="material-symbols-outlined md3-list-item__leading" aria-hidden="true">calendar_month</span>
+                        <span class="md3-list-item__content">
+                            <span class="md3-list-item__title">Просмотреть расписание</span>
+                        </span>
+                        <span class="material-symbols-outlined md3-list-item__trailing" aria-hidden="true">arrow_forward</span>
+                    </li>
+                    <li class="md3-list-item md3-ripple">
+                        <span class="material-symbols-outlined md3-list-item__leading" aria-hidden="true">edit</span>
+                        <span class="md3-list-item__content">
+                            <span class="md3-list-item__title">Редактировать предмет</span>
+                            <span class="md3-list-item__subtitle">Изменить данные занятия</span>
+                        </span>
+                        <span class="material-symbols-outlined md3-list-item__trailing" aria-hidden="true">arrow_forward</span>
+                    </li>
+                    <li class="md3-list-item md3-ripple">
+                        <span class="material-symbols-outlined md3-list-item__leading" aria-hidden="true">groups</span>
+                        <span class="md3-list-item__content">
+                            <span class="md3-list-item__title">Управление группами</span>
+                            <span class="md3-list-item__subtitle">Добавить, редактировать, удалить</span>
+                        </span>
+                        <span class="md3-list-item__trailing">
+                            <span class="md3-badge">3</span>
+                        </span>
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ============================================================
+         FAB
+    ============================================================ -->
+    <button class="md3-fab md3-ripple" aria-label="Добавить" id="demoFabBtn">
+        <span class="material-symbols-outlined">add</span>
+    </button>
+
+    <!-- ============================================================
+         СКРИПТЫ
+    ============================================================ -->
+    <script src="material3.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Snackbar demo ---
+            document.getElementById('demoSnackbarBtn').addEventListener('click', () => {
+                MaterialYou.showSnackbar('Расписание обновлено', {
+                    actionLabel: 'Отменить',
+                    onAction: () => {
+                        MaterialYou.showSnackbar('Действие отменено');
+                    }
+                });
+            });
+
+            // --- Dialog demo ---
+            document.getElementById('demoDialogBtn').addEventListener('click', () => {
+                MaterialYou.showDialog({
+                    title: 'Добавление предмета',
+                    content: `
+                        <div class="md3-text-field">
+                            <input class="md3-text-field__input" type="text" placeholder=" ">
+                            <span class="md3-text-field__label">Название дисциплины</span>
+                        </div>
+                        <div class="md3-select">
+                            <select>
+                                <option value="" disabled selected></option>
+                                <option value="1">ИУ5-21Б</option>
+                                <option value="2">ИУ5-22Б</option>
+                            </select>
+                            <span class="md3-select__label">Группа</span>
+                        </div>
+                        <div class="md3-select">
+                            <select>
+                                <option value="" disabled selected></option>
+                                <option value="1">Иванов И.И.</option>
+                                <option value="2">Петрова А.С.</option>
+                            </select>
+                            <span class="md3-select__label">Преподаватель</span>
+                        </div>
+                    `,
+                    actions: [
+                        { label: 'Отмена', onClick: () => {} },
+                        { label: 'Сохранить', onClick: () => {
+                            MaterialYou.showSnackbar('Предмет добавлен');
+                        }}
+                    ]
+                });
+            });
+
+            // --- Loading demo ---
+            document.getElementById('demoLoadingBtn').addEventListener('click', () => {
+                MaterialYou.setLoading(true, 'Загрузка расписания...');
+                setTimeout(() => {
+                    MaterialYou.setLoading(false);
+                }, 2000);
+            });
+
+            // --- FAB click ---
+            document.getElementById('demoFabBtn').addEventListener('click', () => {
+                MaterialYou.showSnackbar('Новое занятие создано');
+            });
+
+            // --- Top App Bar scroll elevation ---
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const bar = document.getElementById('topAppBar');
+                if (window.scrollY > 10) {
+                    bar.classList.add('md3-top-app-bar--elevated');
+                } else {
+                    bar.classList.remove('md3-top-app-bar--elevated');
+                }
+            });
+
+            console.log('Material Design 3 — демо загружено');
+        });
+    </script>
+
+</body>
+</html>

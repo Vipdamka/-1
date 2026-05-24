@@ -1,0 +1,1229 @@
+/* ================================================================
+   MATERIAL DESIGN 3 — КОМПОНЕНТЫ
+   Все компоненты на чистом CSS с использованием дизайн-токенов
+   из material3-tokens.css.
+   ================================================================ */
+
+/* ================================================================
+   1. MD3 TOP APP BAR (Верхняя панель)
+   ================================================================ */
+
+.md3-top-app-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-2);
+    z-index: 100;
+    transition:
+        box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    font: var(--md-sys-typescale-title-medium);
+    gap: 8px;
+}
+
+.md3-top-app-bar--elevated {
+    box-shadow: var(--md-sys-elevation-4);
+}
+
+.md3-top-app-bar__leading {
+    display: flex;
+    align-items: center;
+    margin-right: 16px;
+}
+
+.md3-top-app-bar__title {
+    flex: 1;
+    font: var(--md-sys-typescale-title-large);
+    color: var(--md-sys-color-on-surface);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.md3-top-app-bar__trailing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+/* Иконки в Top App Bar */
+.md3-top-app-bar__icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    font-size: 24px;
+    transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.md3-top-app-bar__icon:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .md3-top-app-bar__icon:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Mobile top app bar (56px) */
+@media (max-width: 599px) {
+    .md3-top-app-bar {
+        height: 56px;
+        padding: 0 8px;
+    }
+}
+
+
+/* ================================================================
+   2. MD3 NAVIGATION RAIL (Desktop) / NAVIGATION BAR (Mobile)
+   ================================================================ */
+
+.md3-layout {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 64px;
+}
+
+.md3-layout__rail {
+    position: fixed;
+    left: 0;
+    top: 64px;
+    bottom: 0;
+    width: 80px;
+    background: var(--md-sys-color-surface-container);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+    gap: 4px;
+    z-index: 50;
+    border-right: 1px solid var(--md-sys-color-outline-variant);
+    transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.md3-layout__rail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: none;
+    background: transparent;
+    border-radius: var(--md-sys-shape-corner-large);
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    font: var(--md-sys-typescale-label-medium);
+    gap: 4px;
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    position: relative;
+    text-decoration: none;
+}
+
+.md3-layout__rail-item .md3-icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.md3-layout__rail-item span:last-child {
+    font-size: 10px;
+    line-height: 1;
+}
+
+.md3-layout__rail-item:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .md3-layout__rail-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.md3-layout__rail-item--active {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.md3-layout__rail-item--active:hover {
+    background: var(--md-sys-color-secondary-container);
+}
+
+/* Основной контент с отступом под Rail */
+.md3-layout__content {
+    flex: 1;
+    margin-left: 80px;
+    padding: 24px;
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    min-height: calc(100vh - 64px);
+    transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+/* Navigation Bar (mobile) */
+.md3-navigation-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--md-sys-color-surface-container);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    z-index: 100;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 8px;
+}
+
+.md3-navigation-bar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-label-medium);
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    text-decoration: none;
+    min-width: 64px;
+}
+
+.md3-navigation-bar__item .md3-icon {
+    font-size: 24px;
+}
+
+.md3-navigation-bar__item--active {
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.md3-navigation-bar__item--active::before {
+    content: '';
+    position: absolute;
+    width: 64px;
+    height: 32px;
+    background: var(--md-sys-color-secondary-container);
+    border-radius: var(--md-sys-shape-corner-full);
+}
+
+/* Tablet: 600-839px */
+@media (min-width: 600px) and (max-width: 839px) {
+    .md3-layout__rail {
+        display: none;
+    }
+    .md3-navigation-bar {
+        display: flex;
+    }
+    .md3-layout__content {
+        margin-left: 0;
+        padding-bottom: 80px;
+    }
+    .md3-layout {
+        padding-top: 64px;
+    }
+}
+
+/* Mobile: < 600px */
+@media (max-width: 599px) {
+    .md3-layout__rail {
+        display: none;
+    }
+    .md3-navigation-bar {
+        display: flex;
+    }
+    .md3-layout__content {
+        margin-left: 0;
+        padding: 16px;
+        padding-bottom: 80px;
+    }
+    .md3-layout {
+        padding-top: 56px;
+    }
+}
+
+/* Desktop: >= 840px — показываем Rail */
+@media (min-width: 840px) {
+    .md3-layout__rail {
+        display: flex;
+    }
+    .md3-navigation-bar {
+        display: none;
+    }
+}
+
+
+/* ================================================================
+   3. MD3 CARD
+   ================================================================ */
+
+.md3-card {
+    background: var(--md-sys-color-surface-container-low);
+    border-radius: var(--md-sys-shape-corner-medium);
+    padding: 16px;
+    box-shadow: var(--md-sys-elevation-1);
+    transition:
+        box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    position: relative;
+    overflow: hidden;
+}
+
+.md3-card:hover {
+    box-shadow: var(--md-sys-elevation-2);
+}
+
+/* Filled — без тени, с контейнерным фоном */
+.md3-card--filled {
+    background: var(--md-sys-color-surface-container-highest);
+    box-shadow: none;
+}
+
+.md3-card--filled:hover {
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+/* Outlined — с рамкой */
+.md3-card--outlined {
+    background: var(--md-sys-color-surface);
+    box-shadow: none;
+    border: 1px solid var(--md-sys-color-outline);
+}
+
+.md3-card--outlined:hover {
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+
+/* ================================================================
+   4. MD3 BUTTON (все 5 вариантов)
+   ================================================================ */
+
+.md3-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 24px;
+    border: none;
+    border-radius: var(--md-sys-shape-corner-full);
+    font: var(--md-sys-typescale-label-large);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+        box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    text-decoration: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Filled Button */
+.md3-button--filled {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.md3-button--filled:hover {
+    box-shadow: var(--md-sys-elevation-2);
+    background: color-mix(in srgb, var(--md-sys-color-primary) 90%, black);
+}
+
+.md3-button--filled:active {
+    box-shadow: var(--md-sys-elevation-0);
+}
+
+/* Filled Tonal Button */
+.md3-button--filled-tonal {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.md3-button--filled-tonal:hover {
+    background: color-mix(in srgb, var(--md-sys-color-secondary-container) 90%, black);
+}
+
+/* Outlined Button */
+.md3-button--outlined {
+    background: transparent;
+    color: var(--md-sys-color-primary);
+    border: 1px solid var(--md-sys-color-outline);
+}
+
+.md3-button--outlined:hover {
+    background: var(--md-sys-color-primary-container);
+    border-color: var(--md-sys-color-primary);
+}
+
+/* Text Button */
+.md3-button--text {
+    background: transparent;
+    color: var(--md-sys-color-primary);
+    padding: 0 12px;
+}
+
+.md3-button--text:hover {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+}
+
+/* Elevated Button */
+.md3-button--elevated {
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-primary);
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.md3-button--elevated:hover {
+    box-shadow: var(--md-sys-elevation-2);
+}
+
+/* Disabled */
+.md3-button:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+/* Иконка в кнопке */
+.md3-button .md3-icon {
+    font-size: 18px;
+}
+
+
+/* ================================================================
+   5. MD3 FAB (Floating Action Button)
+   ================================================================ */
+
+.md3-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+    border: none;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    box-shadow: var(--md-sys-elevation-3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    z-index: 90;
+    transition:
+        box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    position: relative;
+    overflow: hidden;
+}
+
+.md3-fab:hover {
+    box-shadow: var(--md-sys-elevation-4);
+    transform: scale(1.05);
+}
+
+.md3-fab:active {
+    box-shadow: var(--md-sys-elevation-1);
+    transform: scale(0.95);
+}
+
+/* Small FAB */
+.md3-fab--small {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    right: 16px;
+    bottom: 80px;
+}
+
+/* Extended FAB (с текстом) */
+.md3-fab--extended {
+    width: auto;
+    padding: 0 20px;
+    gap: 8px;
+    border-radius: var(--md-sys-shape-corner-large);
+    font: var(--md-sys-typescale-label-large);
+}
+
+@media (max-width: 599px) {
+    .md3-fab {
+        right: 8px;
+        bottom: 88px;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+
+/* ================================================================
+   6. MD3 TEXT FIELD (Outlined)
+   ================================================================ */
+
+.md3-text-field {
+    position: relative;
+    width: 100%;
+    height: 56px;
+    margin-bottom: 16px;
+}
+
+.md3-text-field__input {
+    width: 100%;
+    height: 100%;
+    padding: 16px 16px 0;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-small);
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-large);
+    outline: none;
+    transition: border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    box-sizing: border-box;
+}
+
+.md3-text-field__input:focus {
+    border: 2px solid var(--md-sys-color-primary);
+    padding: 15px 15px 0;
+}
+
+.md3-text-field__input:hover:not(:focus):not(:disabled) {
+    border-color: var(--md-sys-color-on-surface);
+}
+
+/* Label */
+.md3-text-field__label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font: var(--md-sys-typescale-body-large);
+    color: var(--md-sys-color-on-surface-variant);
+    pointer-events: none;
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    background: transparent;
+    padding: 0 4px;
+}
+
+/* Label при фокусе или заполненном поле */
+.md3-text-field__input:focus ~ .md3-text-field__label,
+.md3-text-field__input:not(:placeholder-shown) ~ .md3-text-field__label {
+    top: 8px;
+    transform: translateY(0);
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-surface);
+    padding: 0 4px;
+}
+
+/* Error state */
+.md3-text-field--error .md3-text-field__input {
+    border-color: var(--md-sys-color-error);
+}
+
+.md3-text-field--error .md3-text-field__input:focus {
+    border-color: var(--md-sys-color-error);
+}
+
+.md3-text-field--error .md3-text-field__label {
+    color: var(--md-sys-color-error);
+}
+
+.md3-text-field--error .md3-text-field__input:focus ~ .md3-text-field__label {
+    color: var(--md-sys-color-error);
+}
+
+/* Supporting text */
+.md3-text-field__supporting {
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-on-surface-variant);
+    padding: 4px 16px 0;
+}
+
+.md3-text-field--error .md3-text-field__supporting {
+    color: var(--md-sys-color-error);
+}
+
+/* Disabled */
+.md3-text-field__input:disabled {
+    border-color: var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface);
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.md3-text-field__input:disabled ~ .md3-text-field__label {
+    opacity: 0.38;
+}
+
+/* Trailing icon */
+.md3-text-field__icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+    color: var(--md-sys-color-on-surface-variant);
+    pointer-events: none;
+}
+
+
+/* ================================================================
+   7. MD3 CHIP (Filter Chip)
+   ================================================================ */
+
+.md3-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-label-large);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    user-select: none;
+    white-space: nowrap;
+}
+
+.md3-chip:hover {
+    border-color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Selected chip */
+.md3-chip--selected {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    border-color: transparent;
+}
+
+.md3-chip--selected:hover {
+    border-color: transparent;
+}
+
+/* Chip icon */
+.md3-chip__icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Chip trailing (close) icon */
+.md3-chip__trailing {
+    width: 18px;
+    height: 18px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--md-sys-shape-corner-full);
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.md3-chip__trailing:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .md3-chip__trailing:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Chip group */
+.md3-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* ================================================================
+   8. MD3 DIALOG
+   ================================================================ */
+
+.md3-dialog-scrim {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--md-sys-color-scrim);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: md3-dialog-fadein var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized);
+}
+
+.md3-dialog-scrim--open {
+    display: flex;
+}
+
+.md3-dialog {
+    background: var(--md-sys-color-surface-container-high);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    box-shadow: var(--md-sys-elevation-3);
+    width: 100%;
+    max-width: 560px;
+    max-height: 80vh;
+    margin: 16px;
+    display: flex;
+    flex-direction: column;
+    animation: md3-dialog-scalein var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized);
+    overflow: hidden;
+}
+
+@keyframes md3-dialog-fadein {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes md3-dialog-scalein {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.md3-dialog__header {
+    padding: 24px 24px 0;
+    font: var(--md-sys-typescale-headline-small);
+    color: var(--md-sys-color-on-surface);
+}
+
+.md3-dialog__content {
+    padding: 16px 24px 24px;
+    font: var(--md-sys-typescale-body-medium);
+    color: var(--md-sys-color-on-surface-variant);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.md3-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* Mobile fullscreen dialog */
+@media (max-width: 599px) {
+    .md3-dialog-scrim {
+        align-items: flex-end;
+    }
+
+    .md3-dialog {
+        max-width: 100vw;
+        max-height: 90vh;
+        margin: 0;
+        border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0;
+    }
+}
+
+
+/* ================================================================
+   9. MD3 SNACKBAR
+   ================================================================ */
+
+.md3-snackbar {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    padding: 12px 16px;
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: var(--md-sys-elevation-3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 344px;
+    max-width: 600px;
+    z-index: 2000;
+    font: var(--md-sys-typescale-body-medium);
+    transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized);
+    visibility: hidden;
+}
+
+.md3-snackbar--open {
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.md3-snackbar__action {
+    background: none;
+    border: none;
+    color: var(--md-sys-color-inverse-primary);
+    font: var(--md-sys-typescale-label-large);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.md3-snackbar__action:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 599px) {
+    .md3-snackbar {
+        left: 16px;
+        right: 16px;
+        transform: translateY(100px);
+        min-width: auto;
+        max-width: none;
+    }
+
+    .md3-snackbar--open {
+        transform: translateY(0);
+    }
+}
+
+
+/* ================================================================
+   10. MD3 LIST и LIST ITEM
+   ================================================================ */
+
+.md3-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    background: var(--md-sys-color-surface);
+    border-radius: var(--md-sys-shape-corner-small);
+}
+
+.md3-list-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    min-height: 48px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-large);
+    transition: background var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.md3-list-item:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+
+[data-theme="dark"] .md3-list-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Two-line list item */
+.md3-list-item--two-line {
+    min-height: 64px;
+}
+
+.md3-list-item__leading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    color: var(--md-sys-color-on-surface-variant);
+    flex-shrink: 0;
+}
+
+.md3-list-item__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.md3-list-item__title {
+    font: var(--md-sys-typescale-body-large);
+    color: var(--md-sys-color-on-surface);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.md3-list-item__subtitle {
+    font: var(--md-sys-typescale-body-medium);
+    color: var(--md-sys-color-on-surface-variant);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.md3-list-item__trailing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--md-sys-color-on-surface-variant);
+    flex-shrink: 0;
+}
+
+
+/* ================================================================
+   11. MD3 SELECT (Outlined)
+   ================================================================ */
+
+.md3-select {
+    position: relative;
+    width: 100%;
+    height: 56px;
+    margin-bottom: 16px;
+}
+
+.md3-select select {
+    width: 100%;
+    height: 100%;
+    padding: 16px 16px 0;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-small);
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-large);
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    box-sizing: border-box;
+}
+
+.md3-select select:focus {
+    border: 2px solid var(--md-sys-color-primary);
+    padding: 15px 15px 0;
+}
+
+.md3-select::after {
+    content: '▼';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+    pointer-events: none;
+}
+
+.md3-select__label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font: var(--md-sys-typescale-body-large);
+    color: var(--md-sys-color-on-surface-variant);
+    pointer-events: none;
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.md3-select select:focus ~ .md3-select__label,
+.md3-select select:not([value=""]) ~ .md3-select__label {
+    top: 8px;
+    transform: translateY(0);
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-surface);
+    padding: 0 4px;
+}
+
+
+/* ================================================================
+   12. MD3 SWITCH (для переключения темы)
+   ================================================================ */
+
+.md3-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 52px;
+    height: 32px;
+    cursor: pointer;
+}
+
+.md3-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.md3-switch__track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-surface-container-highest);
+    border: 2px solid var(--md-sys-color-outline);
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.md3-switch__thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-outline);
+    box-shadow: var(--md-sys-elevation-1);
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+/* Checked state */
+.md3-switch input:checked + .md3-switch__track {
+    background: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+}
+
+.md3-switch input:checked ~ .md3-switch__thumb {
+    transform: translateX(20px);
+    background: var(--md-sys-color-on-primary);
+}
+
+
+/* ================================================================
+   13. MD3 RIPPLE (анимация волны)
+   ================================================================ */
+
+.md3-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Сброс стандартных стилей */
+ul, ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ================================================================
+   14. MD3 БЭДЖ (Badge)
+   ================================================================ */
+
+.md3-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
+    font: var(--md-sys-typescale-label-small);
+    font-size: 11px;
+}
+
+
+/* ================================================================
+   15. MD3 РАСПИСАНИЕ — АДАПТИВНАЯ СЕТКА
+   ================================================================ */
+
+/* Контейнер фильтров */
+.md3-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.md3-filters__group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 200px;
+}
+
+.md3-filters__group label {
+    font: var(--md-sys-typescale-label-medium);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Таблица расписания в M3-стиле */
+.md3-schedule {
+    display: grid;
+    grid-template-columns: 80px repeat(6, 1fr);
+    gap: 1px;
+    background: var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    overflow: hidden;
+    font: var(--md-sys-typescale-body-medium);
+}
+
+.md3-schedule__header {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    padding: 12px 8px;
+    font: var(--md-sys-typescale-title-small);
+    text-align: center;
+    font-weight: 600;
+}
+
+.md3-schedule__time {
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface-variant);
+    padding: 12px 8px;
+    text-align: center;
+    font: var(--md-sys-typescale-body-small);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.md3-schedule__cell {
+    background: var(--md-sys-color-surface);
+    padding: 8px;
+    min-height: 80px;
+}
+
+.md3-schedule__cell--empty {
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-outline-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.md3-schedule__cell--today {
+    background: var(--md-sys-color-primary-container);
+}
+
+/* Карточка предмета в расписании — использует md3-card */
+
+/* Desktop: показываем все 6 дней */
+@media (min-width: 840px) {
+    .md3-schedule {
+        grid-template-columns: 80px repeat(6, 1fr);
+    }
+}
+
+/* Tablet: 3 колонки дней */
+@media (min-width: 600px) and (max-width: 839px) {
+    .md3-schedule {
+        grid-template-columns: 80px repeat(3, 1fr);
+    }
+    .md3-schedule__header:nth-child(n+5) {
+        /* скрываем колонки дней, которые не поместились */
+    }
+}
+
+/* Mobile: 1 колонка (дни друг под другом) */
+@media (max-width: 599px) {
+    .md3-schedule {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    .md3-schedule__row {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        gap: 1px;
+    }
+}
+
+/* View для расписания: одна строка — один предмет */
+.md3-schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.md3-schedule-day {
+    margin-bottom: 16px;
+}
+
+.md3-schedule-day__header {
+    font: var(--md-sys-typescale-title-medium);
+    color: var(--md-sys-color-primary);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--md-sys-color-primary-container);
+}
+
+.md3-schedule-day__items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+/* ================================================================
+   16. УТИЛИТЫ (Helpers)
+   ================================================================ */
+
+.md3-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* Текстовые стили как классы */
+.md3-title-large { font: var(--md-sys-typescale-title-large); }
+.md3-title-medium { font: var(--md-sys-typescale-title-medium); }
+.md3-body-large { font: var(--md-sys-typescale-body-large); }
+.md3-body-medium { font: var(--md-sys-typescale-body-medium); }
+.md3-label-large { font: var(--md-sys-typescale-label-large); }
+.md3-label-medium { font: var(--md-sys-typescale-label-medium); }
+
+/* Отступы */
+.md3-mb-8 { margin-bottom: 8px; }
+.md3-mb-16 { margin-bottom: 16px; }
+.md3-mb-24 { margin-bottom: 24px; }
+.md3-gap-8 { gap: 8px; }
+.md3-gap-16 { gap: 16px; }
+
+/* Flex */
+.md3-flex { display: flex; }
+.md3-flex-col { display: flex; flex-direction: column; }
+.md3-flex-wrap { flex-wrap: wrap; }
+.md3-flex-center { align-items: center; }
+.md3-justify-between { justify-content: space-between; }
+.md3-flex-1 { flex: 1; }
+
+/* Placeholder пустого расписания */
+.md3-placeholder {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-body-large);
+}

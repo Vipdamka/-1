@@ -1,0 +1,333 @@
+/* ================================================================
+   MATERIAL DESIGN 3 — ДИЗАЙН-ТОКЕНЫ
+   Версия: 1.0
+   Спецификация: Material Design 3 (Material You)
+   Источник: https://m3.material.io/
+   ================================================================
+   Содержание:
+     1. Цветовая палитра (Color)
+     2. Типографика (Typescale)
+     3. Тени (Elevation)
+     4. Скругления (Shape)
+     5. Анимация (Motion)
+   ================================================================ */
+
+/* ----- Google Fonts: Roboto ----- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap');
+
+/* ================================================================
+   1. СВЕТЛАЯ ТЕМА (Light) — по умолчанию
+   ================================================================ */
+
+:root {
+    /* --- Шрифт по умолчанию --- */
+    --md-ref-typeface: 'Roboto', 'Segoe UI', sans-serif;
+
+    /* ================================================================
+       ЦВЕТА (Color)
+       Базовая палитра: Primary (тёплый синий), Secondary (фиолетовый),
+       Tertiary (бирюзовый), Error (красный)
+       ================================================================ */
+
+    /* Primary — тёплый синий (ассоциация с образованием) */
+    --md-sys-color-primary: #1B6EF3;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #D6E3FF;
+    --md-sys-color-on-primary-container: #001B3E;
+
+    /* Secondary — фиолетовый */
+    --md-sys-color-secondary: #6750A4;
+    --md-sys-color-on-secondary: #FFFFFF;
+    --md-sys-color-secondary-container: #EADDFF;
+    --md-sys-color-on-secondary-container: #1D192B;
+
+    /* Tertiary — бирюзовый */
+    --md-sys-color-tertiary: #009688;
+    --md-sys-color-on-tertiary: #FFFFFF;
+    --md-sys-color-tertiary-container: #A7F0E0;
+    --md-sys-color-on-tertiary-container: #00201E;
+
+    /* Error */
+    --md-sys-color-error: #B3261E;
+    --md-sys-color-on-error: #FFFFFF;
+    --md-sys-color-error-container: #F9DEDC;
+    --md-sys-color-on-error-container: #410E0B;
+
+    /* Поверхности (Surface) */
+    --md-sys-color-surface: #FFFBFE;
+    --md-sys-color-on-surface: #1C1B1F;
+    --md-sys-color-surface-variant: #E7E0EC;
+    --md-sys-color-on-surface-variant: #49454F;
+
+    /* Контейнеры поверхностей (Surface Container) */
+    --md-sys-color-surface-container-lowest: #FFFFFF;
+    --md-sys-color-surface-container-low: #F7F2FA;
+    --md-sys-color-surface-container: #F3EDF7;
+    --md-sys-color-surface-container-high: #ECE6F0;
+    --md-sys-color-surface-container-highest: #E6E0EA;
+
+    /* Обводка (Outline) */
+    --md-sys-color-outline: #79747E;
+    --md-sys-color-outline-variant: #CAC4D0;
+
+    /* Инверсные цвета (для Snackbar и выделения) */
+    --md-sys-color-inverse-surface: #313033;
+    --md-sys-color-inverse-on-surface: #F4EFF4;
+    --md-sys-color-inverse-primary: #B3C5FF;
+
+    /* Фиксированные цвета (не меняются от темы) */
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.32);
+
+    /* ================================================================
+       ТИПОГРАФИКА (Typescale)
+       Базируется на Roboto. Scale: display, headline, title, body, label.
+       ================================================================ */
+
+    /* Display — крупные заголовки */
+    --md-sys-typescale-display-large-size: 57px;
+    --md-sys-typescale-display-large-line-height: 64px;
+    --md-sys-typescale-display-large-weight: 400;
+    --md-sys-typescale-display-large-font: 'Roboto', sans-serif;
+
+    --md-sys-typescale-display-medium-size: 45px;
+    --md-sys-typescale-display-medium-line-height: 52px;
+    --md-sys-typescale-display-medium-weight: 400;
+
+    --md-sys-typescale-display-small-size: 36px;
+    --md-sys-typescale-display-small-line-height: 44px;
+    --md-sys-typescale-display-small-weight: 400;
+
+    /* Headline — заголовки разделов */
+    --md-sys-typescale-headline-large-size: 32px;
+    --md-sys-typescale-headline-large-line-height: 40px;
+    --md-sys-typescale-headline-large-weight: 400;
+
+    --md-sys-typescale-headline-medium-size: 28px;
+    --md-sys-typescale-headline-medium-line-height: 36px;
+    --md-sys-typescale-headline-medium-weight: 400;
+
+    --md-sys-typescale-headline-small-size: 24px;
+    --md-sys-typescale-headline-small-line-height: 32px;
+    --md-sys-typescale-headline-small-weight: 400;
+
+    /* Title — заголовки компонентов */
+    --md-sys-typescale-title-large-size: 22px;
+    --md-sys-typescale-title-large-line-height: 28px;
+    --md-sys-typescale-title-large-weight: 400;
+
+    --md-sys-typescale-title-medium-size: 16px;
+    --md-sys-typescale-title-medium-line-height: 24px;
+    --md-sys-typescale-title-medium-weight: 500;
+
+    --md-sys-typescale-title-small-size: 14px;
+    --md-sys-typescale-title-small-line-height: 20px;
+    --md-sys-typescale-title-small-weight: 500;
+
+    /* Body — основной текст */
+    --md-sys-typescale-body-large-size: 16px;
+    --md-sys-typescale-body-large-line-height: 24px;
+    --md-sys-typescale-body-large-weight: 400;
+
+    --md-sys-typescale-body-medium-size: 14px;
+    --md-sys-typescale-body-medium-line-height: 20px;
+    --md-sys-typescale-body-medium-weight: 400;
+
+    --md-sys-typescale-body-small-size: 12px;
+    --md-sys-typescale-body-small-line-height: 16px;
+    --md-sys-typescale-body-small-weight: 400;
+
+    /* Label — подписи, кнопки, чипсы */
+    --md-sys-typescale-label-large-size: 14px;
+    --md-sys-typescale-label-large-line-height: 20px;
+    --md-sys-typescale-label-large-weight: 500;
+
+    --md-sys-typescale-label-medium-size: 12px;
+    --md-sys-typescale-label-medium-line-height: 16px;
+    --md-sys-typescale-label-medium-weight: 500;
+
+    --md-sys-typescale-label-small-size: 11px;
+    --md-sys-typescale-label-small-line-height: 16px;
+    --md-sys-typescale-label-small-weight: 500;
+
+    /* ================================================================
+       ТЕНИ (Elevation)
+       Уровни 0–5. В тёмной теме тени получают оттенок primary.
+       ================================================================ */
+
+    --md-sys-elevation-0: 0 0 0 0 transparent;
+    --md-sys-elevation-1: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+    --md-sys-elevation-2: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+    --md-sys-elevation-3: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
+    --md-sys-elevation-4: 0 2px 3px 0 rgba(0, 0, 0, 0.3), 0 6px 10px 4px rgba(0, 0, 0, 0.15);
+    --md-sys-elevation-5: 0 4px 4px 0 rgba(0, 0, 0, 0.3), 0 8px 12px 6px rgba(0, 0, 0, 0.15);
+
+    /* ================================================================
+       СКРУГЛЕНИЯ (Shape)
+       ================================================================ */
+
+    --md-sys-shape-corner-none: 0px;
+    --md-sys-shape-corner-extra-small: 4px;
+    --md-sys-shape-corner-small: 8px;
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-extra-large: 28px;
+    --md-sys-shape-corner-full: 9999px;
+
+    /* ================================================================
+       АНИМАЦИЯ (Motion)
+       ================================================================ */
+
+    --md-sys-motion-duration-short: 200ms;
+    --md-sys-motion-duration-medium: 400ms;
+    --md-sys-motion-duration-long: 600ms;
+    --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-easing-deceleration: cubic-bezier(0, 0, 0, 1);
+    --md-sys-motion-easing-acceleration: cubic-bezier(0.3, 0, 1, 1);
+}
+
+
+/* ================================================================
+   2. ТЁМНАЯ ТЕМА (Dark)
+   ================================================================ */
+
+[data-theme="dark"] {
+    /* --- Primary --- */
+    --md-sys-color-primary: #B3C5FF;
+    --md-sys-color-on-primary: #002E6E;
+    --md-sys-color-primary-container: #004EB3;
+    --md-sys-color-on-primary-container: #D6E3FF;
+
+    /* --- Secondary --- */
+    --md-sys-color-secondary: #CCC2DC;
+    --md-sys-color-on-secondary: #332D41;
+    --md-sys-color-secondary-container: #4A366C;
+    --md-sys-color-on-secondary-container: #EADDFF;
+
+    /* --- Tertiary --- */
+    --md-sys-color-tertiary: #72D4C4;
+    --md-sys-color-on-tertiary: #003734;
+    --md-sys-color-tertiary-container: #00504B;
+    --md-sys-color-on-tertiary-container: #A7F0E0;
+
+    /* --- Error --- */
+    --md-sys-color-error: #F2B8B5;
+    --md-sys-color-on-error: #601410;
+    --md-sys-color-error-container: #8C1D18;
+    --md-sys-color-on-error-container: #F9DEDC;
+
+    /* --- Поверхности --- */
+    --md-sys-color-surface: #1C1B1F;
+    --md-sys-color-on-surface: #E6E1E5;
+    --md-sys-color-surface-variant: #49454F;
+    --md-sys-color-on-surface-variant: #CAC4D0;
+
+    /* --- Контейнеры поверхностей --- */
+    --md-sys-color-surface-container-lowest: #0F0D13;
+    --md-sys-color-surface-container-low: #211F26;
+    --md-sys-color-surface-container: #24232A;
+    --md-sys-color-surface-container-high: #2B2930;
+    --md-sys-color-surface-container-highest: #36343B;
+
+    /* --- Обводка --- */
+    --md-sys-color-outline: #938F99;
+    --md-sys-color-outline-variant: #49454F;
+
+    /* --- Инверсные --- */
+    --md-sys-color-inverse-surface: #E6E1E5;
+    --md-sys-color-inverse-on-surface: #313033;
+    --md-sys-color-inverse-primary: #1B6EF3;
+
+    /* Фиксированные */
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.48);
+
+    /* --- Тени (с оттенком primary для глубины) --- В тёмной теме тени
+       становятся более выраженными с оттенком primary-цвета. */
+    --md-sys-elevation-1: 0 1px 2px 0 rgba(27, 110, 243, 0.15), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-2: 0 1px 2px 0 rgba(27, 110, 243, 0.18), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-3: 0 1px 3px 0 rgba(27, 110, 243, 0.2), 0 4px 8px 3px rgba(0, 0, 0, 0.35);
+    --md-sys-elevation-4: 0 2px 3px 0 rgba(27, 110, 243, 0.22), 0 6px 10px 4px rgba(0, 0, 0, 0.35);
+    --md-sys-elevation-5: 0 4px 4px 0 rgba(27, 110, 243, 0.25), 0 8px 12px 6px rgba(0, 0, 0, 0.4);
+
+    /* Цвет фона для scrim (затемнение) */
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.48);
+}
+
+
+/* ================================================================
+   3. CSS-ПОМОЩНИКИ (V/P-переменные для удобства)
+   ================================================================ */
+
+/*
+  Использование:
+    font: var(--md-sys-typescale-body-large);
+    раскрывается в: 400 16px/24px 'Roboto', sans-serif;
+
+  Формат: weight size/line-height family
+*/
+:root {
+    /* Display */
+    --md-sys-typescale-display-large:
+        var(--md-sys-typescale-display-large-weight)
+        var(--md-sys-typescale-display-large-size) /
+        var(--md-sys-typescale-display-large-line-height)
+        var(--md-sys-typescale-display-large-font);
+
+    /* Headline */
+    --md-sys-typescale-headline-medium:
+        var(--md-sys-typescale-headline-medium-weight)
+        var(--md-sys-typescale-headline-medium-size) /
+        var(--md-sys-typescale-headline-medium-line-height)
+        var(--md-ref-typeface);
+
+    --md-sys-typescale-headline-small:
+        var(--md-sys-typescale-headline-small-weight)
+        var(--md-sys-typescale-headline-small-size) /
+        var(--md-sys-typescale-headline-small-line-height)
+        var(--md-ref-typeface);
+
+    /* Title */
+    --md-sys-typescale-title-large:
+        var(--md-sys-typescale-title-large-weight)
+        var(--md-sys-typescale-title-large-size) /
+        var(--md-sys-typescale-title-large-line-height)
+        var(--md-ref-typeface);
+
+    --md-sys-typescale-title-medium:
+        var(--md-sys-typescale-title-medium-weight)
+        var(--md-sys-typescale-title-medium-size) /
+        var(--md-sys-typescale-title-medium-line-height)
+        var(--md-ref-typeface);
+
+    --md-sys-typescale-title-small:
+        var(--md-sys-typescale-title-small-weight)
+        var(--md-sys-typescale-title-small-size) /
+        var(--md-sys-typescale-title-small-line-height)
+        var(--md-ref-typeface);
+
+    /* Body */
+    --md-sys-typescale-body-large:
+        var(--md-sys-typescale-body-large-weight)
+        var(--md-sys-typescale-body-large-size) /
+        var(--md-sys-typescale-body-large-line-height)
+        var(--md-ref-typeface);
+
+    --md-sys-typescale-body-medium:
+        var(--md-sys-typescale-body-medium-weight)
+        var(--md-sys-typescale-body-medium-size) /
+        var(--md-sys-typescale-body-medium-line-height)
+        var(--md-ref-typeface);
+
+    /* Label */
+    --md-sys-typescale-label-large:
+        var(--md-sys-typescale-label-large-weight)
+        var(--md-sys-typescale-label-large-size) /
+        var(--md-sys-typescale-label-large-line-height)
+        var(--md-ref-typeface);
+
+    --md-sys-typescale-label-medium:
+        var(--md-sys-typescale-label-medium-weight)
+        var(--md-sys-typescale-label-medium-size) /
+        var(--md-sys-typescale-label-medium-line-height)
+        var(--md-ref-typeface);
+}
